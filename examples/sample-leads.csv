@@ -1,0 +1,6 @@
+email,first_name,company,title,icp_score,trigger
+alex@metricflow.io,Alex,MetricFlow,VP Sales,88,Hiring 2 AEs
+alex@metricflow.io,Alex,MetricFlow,VP Sales,88,Duplicate row
+bad-email,Sam,BrokenCo,Founder,90,Invalid email
+jordan@smallshop.co,Jordan,SmallShop,Owner,45,Below threshold
+maya@cloudscale.dev,Maya,CloudScale,CTO,92,Series A announced

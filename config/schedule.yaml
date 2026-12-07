@@ -1,0 +1,33 @@
+# VERIFY: Align syntax with your installed Hermes Agent cron/scheduler specification
+timezone: "UTC"
+active_pack: "${ACTIVE_PACK:-b2b-agency}"
+
+jobs:
+  - name: monday_diagnose_and_pipeline
+    cron: "0 8 * * 1"
+    departments: ["01-market-diagnosis", "02-pipeline-build"]
+    maker: "config/bots/worker.SOUL.md"
+    checker: "config/bots/checker.SOUL.md"
+    slack_target: "${SLACK_CHANNEL_APPROVALS}"
+
+  - name: tuesday_position_and_messaging
+    cron: "0 8 * * 2"
+    departments: ["03-positioning-strategy", "04-messaging", "05-quality-assurance"]
+    maker: "config/bots/worker.SOUL.md"
+    checker: "config/bots/checker.SOUL.md"
+    slack_target: "${SLACK_CHANNEL_APPROVALS}"
+
+  - name: daily_replies_and_linkedin
+    cron: "0 13 * * 1-5"
+    departments: ["06-response-management", "07-linkedin-engagement"]
+    maker: "config/bots/worker.SOUL.md"
+    checker: "config/bots/checker.SOUL.md"
+    slack_target: "${SLACK_CHANNEL_APPROVALS}"
+
+  - name: friday_performance_and_evolution
+    cron: "0 16 * * 5"
+    departments: ["08-performance-review"]
+    maker: "config/bots/worker.SOUL.md"
+    checker: "config/bots/checker.SOUL.md"
+    post_hook: "python evolution/evolve_skills.py --min-occurrences 3"
+    slack_target: "${SLACK_CHANNEL_WEEKLY}"

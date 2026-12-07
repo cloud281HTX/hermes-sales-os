@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CheckerErrorEvent",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "run_id",
+    "stage",
+    "skill",
+    "failure_type",
+    "reason",
+    "attempt"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "skill": {
+      "type": "string"
+    },
+    "failure_type": {
+      "type": "string",
+      "enum": [
+        "deterministic_fail",
+        "checker_reject",
+        "founder_edit"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

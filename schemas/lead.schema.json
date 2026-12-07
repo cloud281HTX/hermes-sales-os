@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GradedLead",
+  "type": "object",
+  "required": [
+    "email",
+    "first_name",
+    "company",
+    "title",
+    "icp_score"
+  ],
+  "properties": {
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "first_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "icp_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "trigger": {
+      "type": "string"
+    }
+  }
+}
