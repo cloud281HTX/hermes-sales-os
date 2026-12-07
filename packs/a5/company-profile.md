@@ -18,9 +18,9 @@
 - **Proof Points (Verified Only):**
   - Helped a fintech startup scale from 6 to 42 headcount in under 6 months.
 - **Pricing & Offer Hook:**
-  - $5,000 flat total fee per hire — no matter the seniority or role
+  - $5,000 flat total fee per hire — no matter the seniority or role (vs. traditional 10%–20% of first-year salary agency fees)
   - Paid in two parts: $500 at the first candidate interview (counts toward the $5K), $4,500 at hire
-  - Never describe the $500 as an extra or separate fee on top of the $5K (vs. traditional 10%–20% of first-year salary agency fees)
+  - Never describe the $500 as an extra or separate fee on top of the $5K
 - **Front-End Offer:**
   - 2–3 vetted candidate profiles for the open role.
 - **Objection Handling:**
