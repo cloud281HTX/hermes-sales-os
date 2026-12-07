@@ -1,7 +1,7 @@
 # Company Profile — A5
 
 - **Company Name:** A5
-- **One-Sentence Offer:** We help US startups hire the tech and Go-to-Market (sales & marketing) talent they need to hyperscale—at flat, startup-friendly pricing ($500 due at the first candidate interview, $5K total per hire regardless of role).
+- **One-Sentence Offer:** We help US startups hire the tech and Go-to-Market (sales & marketing) talent they need to hyperscale—at flat, startup-friendly pricing ($5K total per hire regardless of role — $500 at the first candidate interview, $4,500 at hire).
 - **Target ICP:**
   - **Stage/Type:** Funded & scaling startups (Seed through Series B+, YC-backed, tech/fintech/SaaS)
   - **Company Size:** 3–50 employees
@@ -18,8 +18,9 @@
 - **Proof Points (Verified Only):**
   - Helped a fintech startup scale from 6 to 42 headcount in under 6 months.
 - **Pricing & Offer Hook:**
-  - $500 due only at the first candidate interview
-  - $5,000 flat total fee per hire — no matter the seniority or role (vs. traditional 10%–20% of first-year salary agency fees)
+  - $5,000 flat total fee per hire — no matter the seniority or role
+  - Paid in two parts: $500 at the first candidate interview (counts toward the $5K), $4,500 at hire
+  - Never describe the $500 as an extra or separate fee on top of the $5K (vs. traditional 10%–20% of first-year salary agency fees)
 - **Front-End Offer:**
   - 2–3 vetted candidate profiles for the open role.
 - **Objection Handling:**
