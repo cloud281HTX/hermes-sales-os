@@ -26,7 +26,7 @@ def cfg():
 
 def test_parses_all_jobs(cfg):
     assert [j["name"] for j in cfg["jobs"]] == JOB_NAMES
-    assert cfg["timezone"] == "UTC"
+    assert cfg["timezone"] == "America/Chicago"
     assert cfg["jobs"][0]["cron"] == "0 8 * * 1"
     assert cfg["jobs"][3]["post_hook"].startswith("python evolution/evolve_skills.py")
 
