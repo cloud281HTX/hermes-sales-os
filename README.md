@@ -21,3 +21,6 @@ cp .env.example .env   # fill in LLM + Slack tokens
 docker compose up -d
 ```
 *Note: Check `# VERIFY:` comments in `docker-compose.yml` and `config/schedule.yaml` to match your installed Hermes Agent CLI version.*
+
+## Multi-venture
+Run several businesses from one repo (one Slack workspace and pack each): see DEPLOY.md and `python scripts/new_venture.py <name>`.

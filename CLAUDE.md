@@ -10,3 +10,7 @@
 2. Never commit files in `workspace/` or `.env`.
 3. Every deterministic script must output structured JSON to `stdout` and use exit codes: `0` (PASS), `1` (FAIL/RETRY), `2` (FATAL/ESCALATE).
 4. Before deploying 24/7, verify `# VERIFY:` tags in `Dockerfile`, `docker-compose.yml`, and `config/schedule.yaml` against your installed Hermes Agent version.
+
+## Lead hygiene
+- workspace/approved/leads.csv is the only approved lead list. Never write there; the founder promotes a run with scripts/approve_leads.py.
+- Honor workspace/suppression_list.csv before drafting anything. Unknown contact fields stay unknown.

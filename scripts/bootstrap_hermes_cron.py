@@ -93,6 +93,21 @@ def build_prompt(job, cfg, env):
         "scripts in scripts/ first, then the adversarial review.",
         f"Only on PASS, post exactly one approval card to {slack} using the built-in Hermes Slack messaging tool (scripts/notify_slack.py needs a bot token that this runtime does not have). The card has a summary, top accounts, blockers and a line asking the founder to approve by reacting or reply in thread with edits. Then read the channel history back to confirm exactly one post for this run. Never post to any other channel or workspace. On FAIL or FATAL post one short note to #sales-alerts instead.",
     ]
+    depts = job.get("departments", [])
+    parts.append(
+        "Never write to workspace/approved/ (founder-only). "
+        "Drop anyone listed in workspace/suppression_list.csv."
+    )
+    if "02-pipeline-build" in depts:
+        parts.append(
+            "For each qualified account find a named buyer and a public profile URL; "
+            "write unknown when you cannot verify it, never guess."
+        )
+    else:
+        parts.append(
+            "Use leads only from workspace/approved/leads.csv. If it is missing, list no approved lead list "
+            "under the card blockers and do not fall back to older staging runs."
+        )
     if job.get("post_hook"):
         parts.append(f"After the Checker finishes, run: {job['post_hook']}")
     return " ".join(parts)
