@@ -91,7 +91,7 @@ def build_prompt(job, cfg, env):
         "Write drafts only to workspace/staging/<run_id>/. Never send email, DMs or webhooks. Never print environment variables or secrets. Run only existing files as `python scripts/<name>.py` (never python -c, heredocs, execute_code or pytest). Create workspace/staging/<run_id>/ with mkdir if it is missing.",
         f"Then act as the Checker described in /app/{job['checker']}: run the matching "
         "scripts in scripts/ first, then the adversarial review.",
-        f"Only on PASS, post one approval card with scripts/notify_slack.py (target {slack}).",
+        f"Only on PASS, post exactly one approval card to {slack} using the built-in Hermes Slack messaging tool (scripts/notify_slack.py needs a bot token that this runtime does not have). The card has a summary, top accounts, blockers and a line asking the founder to approve by reacting or reply in thread with edits. Then read the channel history back to confirm exactly one post for this run. Never post to any other channel or workspace. On FAIL or FATAL post one short note to #sales-alerts instead.",
     ]
     if job.get("post_hook"):
         parts.append(f"After the Checker finishes, run: {job['post_hook']}")
