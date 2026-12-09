@@ -88,7 +88,7 @@ def build_prompt(job, cfg, env):
         f"Read /app/CLAUDE.md first. Active pack: packs/{pack}/company-profile.md.",
         f"Act as the Worker described in /app/{job['maker']} for departments: "
         + ", ".join(job.get("departments", [])) + ".",
-        "Write drafts only to workspace/staging/<run_id>/. Never send email, DMs or webhooks.",
+        "Write drafts only to workspace/staging/<run_id>/. Never send email, DMs or webhooks. Never print environment variables or secrets. Run only existing files as `python scripts/<name>.py` (never python -c, heredocs, execute_code or pytest). Create workspace/staging/<run_id>/ with mkdir if it is missing.",
         f"Then act as the Checker described in /app/{job['checker']}: run the matching "
         "scripts in scripts/ first, then the adversarial review.",
         f"Only on PASS, post one approval card with scripts/notify_slack.py (target {slack}).",
