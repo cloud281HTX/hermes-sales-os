@@ -1,14 +1,24 @@
+# Production deploy: the official Hermes Agent image running the gateway (Slack + cron).
+# Hermes keeps config, API keys, sessions and cron jobs in ./hermes-data (mounted at /opt/data).
+# First run: see DEPLOY.md (hermes setup, then scripts/bootstrap_hermes_cron.py --apply).
 services:
-  hermes-sales-os:
-    build: .
-    container_name: hermes-sales-os
+  hermes:
+    image: nousresearch/hermes-agent
+    container_name: hermes
+    command: gateway run
     restart: unless-stopped
     env_file:
       - .env
+    shm_size: "1g"
+    # No ports are published on purpose: Slack needs no inbound port, and exposed Hermes
+    # dashboards/API servers were abused by scanners in 2026. Keep it that way.
     volumes:
+      - ./hermes-data:/opt/data
       - ./workspace:/app/workspace
       - ./evolution:/app/evolution
+      - ./config:/app/config:ro
       - ./packs:/app/packs:ro
       - ./skills:/app/skills:ro
-    # VERIFY: Uncomment and match your installed Hermes Agent gateway/bot command:
-    # command: ["hermes", "gateway", "start", "--config", "/app/config/schedule.yaml"]
+      - ./scripts:/app/scripts:ro
+      - ./examples:/app/examples:ro
+      - ./CLAUDE.md:/app/CLAUDE.md:ro
