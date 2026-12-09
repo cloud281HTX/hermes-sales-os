@@ -1,5 +1,5 @@
 # VERIFY: Align syntax with your installed Hermes Agent cron/scheduler specification
-timezone: America/Chicago
+timezone: "${VENTURE_TIMEZONE:-America/Chicago}"
 active_pack: "${ACTIVE_PACK:-b2b-agency}"
 
 jobs:

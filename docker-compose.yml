@@ -4,20 +4,20 @@
 services:
   hermes:
     image: nousresearch/hermes-agent
-    container_name: hermes
+    container_name: ${HERMES_CONTAINER:-hermes}
     command: gateway run
     restart: unless-stopped
     env_file:
-      - .env
+      - ${ENV_FILE:-.env}
     shm_size: "1g"
     environment:
       HERMES_WRITE_SAFE_ROOT: "/opt/data:/app/workspace:/app/evolution"
     # No ports are published on purpose: Slack needs no inbound port, and exposed Hermes
     # dashboards/API servers were abused by scanners in 2026. Keep it that way.
     volumes:
-      - ./hermes-data:/opt/data
-      - ./workspace:/app/workspace
-      - ./evolution:/app/evolution
+      - ${DATA_DIR:-./hermes-data}:/opt/data
+      - ${WORKSPACE_DIR:-./workspace}:/app/workspace
+      - ${EVOLUTION_DIR:-./evolution}:/app/evolution
       - ./config:/app/config:ro
       - ./packs:/app/packs:ro
       - ./skills:/app/skills:ro

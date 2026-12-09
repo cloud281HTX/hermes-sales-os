@@ -22,3 +22,8 @@ Thumbs.db
 
 # Hermes runtime data (keys, sessions, cron state)
 hermes-data/
+
+# Per-venture runtime config and data (secrets live here)
+ventures/*
+!ventures/_template.env
+!ventures/README.md

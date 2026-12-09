@@ -99,7 +99,7 @@ def build_prompt(job, cfg, env):
 
 
 def build_commands(cfg, env):
-    tz = cfg.get("timezone", "UTC")
+    tz = expand(cfg.get("timezone", "UTC"), env)
     return [
         [
             "hermes", "cron", "create", job["cron"], build_prompt(job, cfg, env),
@@ -124,12 +124,19 @@ def result(status, summary, details, code):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument("--schedule", default=str(ROOT / "config" / "schedule.yaml"))
-    ap.add_argument("--env-file", default=str(ROOT / ".env"))
+    ap.add_argument("--env-file", default=None, help="default: .env (or ventures/<venture>/.env)")
+    ap.add_argument("--venture", default=None, help="venture name: target that compose project")
     ap.add_argument("--apply", action="store_true", help="create the jobs (default: dry run)")
     args = ap.parse_args(argv)
+    global EXEC
+    if args.venture:
+        env_path = ROOT / "ventures" / args.venture / ".env"
+        EXEC = ["docker", "compose", "--env-file", str(env_path), "-p", args.venture, "exec", "-T", "hermes"]
+    else:
+        env_path = Path(args.env_file) if args.env_file else ROOT / ".env"
     try:
         cfg = parse_schedule(Path(args.schedule).read_text())
-        env = {**load_env(Path(args.env_file)), **os.environ}
+        env = {**load_env(env_path), **os.environ}
     except OSError as exc:
         return result("FATAL", f"Cannot read input: {exc}", {}, 2)
     if not cfg["jobs"]:
